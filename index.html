@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FibraLink - Planes y Servicios</title>
+    <style>
+        /* PREPARACIÓN DEL LIENZO: Reset Universal y Modelo de Caja */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #261f37;
+            line-height: 1.5;
+        }
+
+        /* Encabezado y pie de página */
+        .encabezado {
+            background-color: #3b0f81;
+            color: #ffffff;
+            padding: 28px 20px;
+            text-align: center;
+        }
+
+        .encabezado p {
+            margin-top: 6px;
+            opacity: 0.92;
+        }
+
+        .pie {
+            background-color: #371f36;
+            color: #ffffff;
+            text-align: center;
+            padding: 18px 20px;
+            margin-top: 32px;
+        }
+
+        /* MAQUETACIÓN DE COLUMNAS: Flexbox */
+        .contenedor-cuerpo {
+            max-width: 1100px;
+            margin: 24px auto;
+            padding: 0 16px;
+            display: flex;
+            gap: 24px;
+        }
+
+        .principal {
+            flex: 3;
+        }
+
+        .lateral {
+            flex: 1;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            align-self: flex-start;
+        }
+
+        .lateral h3 {
+            margin-bottom: 12px;
+            color: #650f81;
+        }
+
+        .lateral p + p {
+            margin-top: 10px;
+        }
+
+        /* Secciones */
+        .seccion {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            margin-bottom: 24px;
+        }
+
+        .seccion > h2 {
+            margin-bottom: 10px;
+            color: #810f3e;
+        }
+
+        .seccion > p {
+            margin-bottom: 16px;
+        }
+
+        /* PLANES Y PRODUCTOS (.tarjeta) */
+        .tarjeta {
+            background-color: #f9fbfd;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(15, 76, 129, 0.14);
+            border-color: #500f81;
+        }
+
+        .tarjeta h2,
+        .tarjeta h3 {
+            margin-bottom: 6px;
+            color: #221127;
+        }
+
+        .precio {
+            font-weight: bold;
+            color: #550f81;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .tarjeta ul {
+            margin-top: 8px;
+            padding-left: 20px;
+        }
+
+        .tarjeta li {
+            margin-bottom: 4px;
+        }
+
+        /* TABLA COMPARATIVA (.tabla) */
+        .tabla {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .tabla th,
+        .tabla td {
+            padding: 12px 14px;
+            text-align: left;
+            border: 1px solid #cbd5e1;
+        }
+
+        .tabla th {
+            background-color: #810f6a;
+            color: #ffffff;
+        }
+
+        .tabla tr:nth-child(even) {
+            background-color: #f1f5f9;
+        }
+
+        /* FORMULARIO (.formulario) */
+        .formulario {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .formulario label {
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .formulario input,
+        .formulario select,
+        .formulario textarea {
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            background-color: #ffffff;
+        }
+
+        .formulario input:focus,
+        .formulario select:focus,
+        .formulario textarea:focus {
+            outline: none;
+            border-color: #700f81;
+            box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.18);
+        }
+
+        .boton {
+            background-color: #810f61;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 18px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.25s ease;
+            align-self: flex-start;
+        }
+
+        .boton:hover {
+            background-color: #4b0957;
+        }
+
+        /* ADAPTACIÓN A DISPOSITIVOS: Media Queries (@media) */
+        @media (max-width: 768px) {
+            .contenedor-cuerpo {
+                flex-direction: column;
+            }
+
+            .lateral {
+                align-self: stretch;
+            }
+
+            .boton {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="encabezado">
+        <h1>FibraLink</h1>
+        <p>Conectando tu mundo con velocidad y confiabilidad</p>
+    </header>
+
+    <div class="contenedor-cuerpo">
+
+        <main class="principal">
+            <section class="seccion">
+                <h2>Planes y Servicios</h2>
+                <p>En FibraLink, ofrecemos una variedad de planes de internet de alta velocidad diseñados para satisfacer tus necesidades.
+                     Ya sea que necesites una conexión rápida para el trabajo, el entretenimiento o la educación, tenemos el plan perfecto para ti.</p>
+
+                <article class="tarjeta">
+                    <h3>Plan Básico 100 Mbps</h3>
+                    <p class="precio">$24.99 al mes</p>
+                    <p>Ideal para navegación web, redes sociales y streaming en calidad estándar.</p>
+                    <ul>
+                        <li>Soporte técnico 24/7</li>
+                        <li>Instalación gratuita</li>
+                    </ul>
+                </article>
+                <article class="tarjeta">
+                    <h3>Plan Avanzado 300 Mbps</h3>
+                    <p class="precio">$49.99 al mes</p>
+                    <p>Perfecto para streaming en HD, videollamadas y juegos en línea.</p>
+                    <ul>
+                        <li>Soporte técnico prioritario</li>
+                        <li>Instalación gratuita</li>
+                    </ul>
+                </article>
+            </section>
+
+            <section class="seccion">
+                <h2>Productos de Red</h2>
+                <p>Además de nuestros planes de internet, ofrecemos una gama de productos de red para mejorar tu experiencia de conectividad en casa o en la oficina.</p>
+
+                <article class="tarjeta">
+                    <h2>Router doble banda</h2>
+                    <p class="precio">$79.99</p>
+                    <p>Optimiza tu red con nuestro router de doble banda, ideal para hogares con varios dispositivos conectados.</p>
+                </article>
+                <article class="tarjeta">
+                    <h2>Extensor de señal Wi-Fi</h2>
+                    <p class="precio">$39.99</p>
+                    <p>Amplía la cobertura de tu red Wi-Fi y elimina las zonas muertas en tu hogar u oficina.</p>
+                </article>
+            </section>
+
+            <section class="seccion">
+                <h2>Tabla de Precios</h2>
+                <table class="tabla">
+                    <tr>
+                        <th>Plan</th>
+                        <th>Velocidad</th>
+                        <th>Precio</th>
+                    </tr>
+                    <tr>
+                        <td>Plan Básico 100 Mbps</td>
+                        <td>100 Mbps</td>
+                        <td>$24.99 al mes</td>
+                    </tr>
+                    <tr>
+                        <td>Plan Avanzado 300 Mbps</td>
+                        <td>300 Mbps</td>
+                        <td>$49.99 al mes</td>
+                    </tr>
+                </table>
+            </section>
+
+            <section class="seccion">
+                <h2>Solicita tu Plan</h2>
+                <form class="formulario">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" name="nombre">
+
+                    <label for="telefono">Teléfono:</label>
+                    <input type="tel" id="telefono" name="telefono">
+
+                    <label for="plan">Plan o producto:</label>
+                    <select id="plan" name="plan">
+                        <option value="basico">Plan Básico 100 Mbps</option>
+                        <option value="avanzado">Plan Avanzado 300 Mbps</option>
+                        <option value="router">Router doble banda</option>
+                        <option value="extensor">Extensor de señal Wi-Fi</option>
+                    </select>
+
+                    <label for="mensaje">Comentarios:</label>
+                    <textarea id="mensaje" name="mensaje" rows="3"></textarea>
+
+                    <button type="submit" class="boton">Enviar Solicitud</button>
+                </form>
+            </section>
+
+        </main>
+
+        <aside class="lateral">
+            <h3>Información Adicional</h3>
+            <p>Para más información sobre nuestros planes y servicios, contáctanos a través de nuestro número de atención al cliente o envíanos un correo electrónico.
+                 Estamos aquí para ayudarte a encontrar la mejor solución de conectividad para ti.</p>
+            <p>Instalación gratuita para todos los nuevos clientes.</p>
+        </aside>
+    </div>
+
+    <footer class="pie">
+        <p>&copy; 2026 FibraLink. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>
